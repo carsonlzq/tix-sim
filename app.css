@@ -157,6 +157,7 @@ body.has-overlay {
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transform: translateY(4px);
 }
 
 .app-main {
