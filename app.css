@@ -755,7 +755,7 @@ body.has-overlay {
 }
 
 .fare-type {
-  margin: 14px 0 0;
+  margin: 8px 0 0;
   color: var(--ticket-red);
   font-size: clamp(29px, 7.3vw, 38px);
   font-weight: 700;
@@ -772,7 +772,7 @@ body.has-overlay {
 .zone-number {
   margin-top: 4px;
   color: #101317;
-  font-size: 38px;
+  font-size: 36px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -783,7 +783,7 @@ body.has-overlay {
 .zone-ride {
   margin-top: 4px;
   color: #101317;
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 600;
   letter-spacing: 0.005em;
   line-height: 1.14;
@@ -793,7 +793,7 @@ body.has-overlay {
 .adult {
   margin-top: 2px;
   color: #5c636d;
-  font-size: 16.5px;
+  font-size: 15.5px;
   font-weight: 500;
   line-height: 1.25;
   text-align: center;
@@ -845,7 +845,7 @@ body.has-overlay {
   position: relative;
   width: 82%;
   height: 10px;
-  margin-top: 18px;
+  margin-top: 12px;
   margin-right: 5%;
   margin-left: auto;
   border-radius: 999px;
@@ -864,9 +864,9 @@ body.has-overlay {
 }
 
 .expires {
-  margin: 14px 0 0;
+  margin: 9px 0 0;
   color: #101317;
-  font-size: 21.5px;
+  font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.015em;
   line-height: 1.2;
@@ -882,8 +882,8 @@ body.has-overlay {
 }
 
 .validator-link {
-  margin-top: 2px;
-  padding: 5px 4px;
+  margin-top: 0;
+  padding: 3px 4px;
   border: 0;
   background: transparent;
   color: #111418;
@@ -1125,11 +1125,11 @@ body.has-overlay {
   }
 
   .zone-number {
-    font-size: 34px;
+    font-size: 32px;
   }
 
   .zone-ride {
-    font-size: 22px;
+    font-size: 21px;
   }
 
   .ticket-bottom {
@@ -1137,12 +1137,12 @@ body.has-overlay {
   }
 
   .progress {
-    margin-top: 14px;
+    margin-top: 10px;
   }
 
   .expires {
-    margin-top: 11px;
-    font-size: 20px;
+    margin-top: 8px;
+    font-size: 18px;
   }
 }
 
@@ -1167,12 +1167,12 @@ body.has-overlay {
   }
 
   .progress {
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   .expires {
-    margin-top: 8px;
-    font-size: 19px;
+    margin-top: 7px;
+    font-size: 17px;
   }
 
   .validator-link {
