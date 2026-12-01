@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e87d8">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ticket Demo">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="A local, offline UI demo for a one-way ticket screen. Not a valid ticket.">
+  <title>One Way Ticket · Demo</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="topbar">
+      <button class="topbar-btn back-btn" id="backBtn" type="button" aria-label="返回设置" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 18 9 12l6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <h1 class="topbar-title" id="topbarTitle">One Way Ticket</h1>
+    </header>
+
+    <main class="app-main">
+      <section class="screen setup-screen" id="setupScreen" aria-labelledby="setupTitle">
+        <div class="card setup-card">
+          <div class="setup-header">
+            <p class="eyebrow">TICKET BUILDER</p>
+            <h2 id="setupTitle">票面设置</h2>
+            <p class="setup-subtitle">调整票种、Zone 和配色，生成一张只用于界面学习与测试的预览。</p>
+          </div>
+
+          <section class="field" aria-labelledby="fareLabel">
+            <div class="field-head">
+              <span class="field-label" id="fareLabel">票种</span>
+              <span class="field-hint" id="fareHint">1 小时有效</span>
+            </div>
+            <div class="segmented" id="fareSegment" role="group" aria-labelledby="fareLabel">
+              <button class="segment" type="button" data-fare="intrastate" aria-pressed="false">INTRASTATE</button>
+              <button class="segment" type="button" data-fare="interstate" aria-pressed="true">INTERSTATE</button>
+            </div>
+          </section>
+
+          <section class="field">
+            <div class="field-head">
+              <label class="field-label" for="zoneInput">Zone</label>
+              <span class="field-hint">可自定义 1–99</span>
+            </div>
+            <div class="stepper">
+              <button class="stepper-btn" id="zoneMinus" type="button" aria-label="Zone 减一">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <input id="zoneInput" type="number" inputmode="numeric" min="1" max="99" step="1" value="2" aria-label="Zone 数字">
+              <button class="stepper-btn" id="zonePlus" type="button" aria-label="Zone 加一">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <section class="field">
+            <div class="field-head">
+              <span class="field-label">参考截图</span>
+              <span class="field-hint" id="paletteStatus" role="status" aria-live="polite">使用示例配色</span>
+            </div>
+            <label class="upload-zone" id="uploadZone" for="screenshotInput">
+              <span class="upload-icon" id="uploadIcon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="8.5" cy="9.5" r="1.6" fill="currentColor"/>
+                  <path d="m4.5 17 5-5 4 4 2.5-2.5L20 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="upload-copy">
+                <strong id="uploadTitle">上传截图自动取色</strong>
+                <small>二维码边框 + 底部三段色条</small>
+              </span>
+              <span class="upload-plus" aria-hidden="true">+</span>
+            </label>
+            <input class="visually-hidden" id="screenshotInput" type="file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif">
+            <div class="upload-preview" id="uploadPreview" hidden>
+              <img id="uploadThumb" alt="上传的参考截图预览">
+              <div class="upload-preview-copy">
+                <strong id="uploadName">screenshot.png</strong>
+                <small id="extractDetail">已提取 4 个颜色</small>
+              </div>
+              <button class="text-btn" id="removeUpload" type="button">移除</button>
+            </div>
+          </section>
+
+          <section class="field">
+            <div class="field-head">
+              <span class="field-label">票面颜色</span>
+              <span class="field-hint">上传后自动更新，可微调</span>
+            </div>
+            <div class="swatch-grid">
+              <label class="swatch" title="二维码边框颜色">
+                <input id="qrColor" type="color" value="#349a34" aria-label="二维码边框颜色">
+                <span class="swatch-chip" id="qrSwatch"></span>
+                <span class="swatch-name">二维码边框</span>
+              </label>
+              <label class="swatch" title="色条第一段颜色">
+                <input id="stripe1Color" type="color" value="#de1a4f" aria-label="色条第一段颜色">
+                <span class="swatch-chip" id="stripe1Swatch"></span>
+                <span class="swatch-name">色条 1</span>
+              </label>
+              <label class="swatch" title="色条第二段颜色">
+                <input id="stripe2Color" type="color" value="#966fb5" aria-label="色条第二段颜色">
+                <span class="swatch-chip" id="stripe2Swatch"></span>
+                <span class="swatch-name">色条 2</span>
+              </label>
+              <label class="swatch" title="色条第三段颜色">
+                <input id="stripe3Color" type="color" value="#2e4536" aria-label="色条第三段颜色">
+                <span class="swatch-chip" id="stripe3Swatch"></span>
+                <span class="swatch-name">色条 3</span>
+              </label>
+            </div>
+          </section>
+
+          <button class="primary-btn" id="generateBtn" type="button">
+            <span>确定生成</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <p class="demo-note">
+            <span class="demo-dot" aria-hidden="true"></span>
+            <span><strong>仅供演示。</strong>二维码使用演示数据，不包含有效票务信息，不能用于乘车。</span>
+          </p>
+        </div>
+
+        <div class="install-card" id="installCard" hidden>
+          <div class="install-copy">
+            <span class="install-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="6" y="2.8" width="12" height="18.4" rx="2.6" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M10.5 18.3h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span><strong>安装到主屏幕</strong><small>全屏运行，离线可用</small></span>
+          </div>
+          <button class="text-btn" id="installHelpBtn" type="button">如何安装</button>
+        </div>
+      </section>
+
+      <section class="screen ticket-screen" id="ticketScreen" aria-labelledby="topbarTitle" hidden>
+        <article class="card ticket-card" id="ticketCard">
+          <div class="ticket-top">
+            <button class="qr-frame" id="qrFrame" type="button" aria-label="放大演示二维码">
+              <canvas id="qrCanvas" width="640" height="640" aria-hidden="true"></canvas>
+            </button>
+            <button class="tap-to-enlarge" id="tapToEnlarge" type="button">Tap to enlarge</button>
+            <div class="ticket-divider" aria-hidden="true"></div>
+            <h2 class="fare-type" id="fareType">INTERSTATE</h2>
+            <div class="zone-number" id="zoneNumber">2</div>
+            <div class="zone-ride">ZONE RIDE</div>
+            <div class="adult">1 Adult</div>
+          </div>
+
+          <div class="ticket-bottom">
+            <div class="color-strip" aria-hidden="true">
+              <span id="strip1"></span>
+              <span id="strip2"></span>
+              <span id="strip3"></span>
+            </div>
+            <div class="progress" aria-hidden="true">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="expires">Expires in <span id="countdown">60:00</span></p>
+            <button class="validator-link" id="validatorLink" type="button">View Onboard Validator Instructions</button>
+          </div>
+        </article>
+
+        <button class="scan-fab" id="scanFab" type="button" aria-label="查看演示二维码">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="qrOverlay" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" hidden>
+    <div class="overlay-backdrop" data-close-overlay="qrOverlay"></div>
+    <div class="modal-card qr-modal-card">
+      <div class="qr-modal-frame" id="qrModalFrame">
+        <canvas id="qrModalCanvas" width="900" height="900" aria-hidden="true"></canvas>
+      </div>
+      <h2 class="modal-title" id="qrModalTitle">Demo QR</h2>
+      <p class="modal-text">This code contains local demo data only. It is not connected to any transit system and will not validate.</p>
+      <button class="modal-btn" id="qrCloseBtn" type="button">Close</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="infoOverlay" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden>
+    <div class="overlay-backdrop" data-close-overlay="infoOverlay"></div>
+    <div class="modal-card info-modal-card">
+      <div class="info-symbol" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 10.8v5.4M12 7.6v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="modal-title" id="infoTitle">Onboard validator</h2>
+      <p class="modal-text">This is a front-end UI study, not a ticketing product. The onboard-validator flow is intentionally disabled in the demo.</p>
+      <ul class="info-list">
+        <li>No valid fare data is created or stored.</li>
+        <li>The QR code encodes a demo-only payload.</li>
+        <li>Use this screen for layout and interaction practice only.</li>
+      </ul>
+      <button class="modal-btn" id="infoCloseBtn" type="button">Got it</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="installOverlay" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
+    <div class="overlay-backdrop" data-close-overlay="installOverlay"></div>
+    <div class="modal-card info-modal-card">
+      <div class="info-symbol install-symbol" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 16v3.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="modal-title" id="installTitle">Add to Home Screen</h2>
+      <p class="modal-text" id="installIntro">Install this demo as a full-screen PWA. It works offline after the first load.</p>
+      <ol class="install-steps" id="installSteps">
+        <li>Open this page in Safari on iPhone.</li>
+        <li>Tap the Share button in the toolbar.</li>
+        <li>Choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
+      </ol>
+      <button class="modal-btn" id="installCloseBtn" type="button">Got it</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript-note">此演示需要 JavaScript 才能生成票面预览。</p>
+  </noscript>
+
+  <script src="./vendor/qrcode.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
