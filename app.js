@@ -51,7 +51,6 @@
     progressFill: document.getElementById('progressFill'),
     countdown: document.getElementById('countdown'),
     validatorLink: document.getElementById('validatorLink'),
-    scanFab: document.getElementById('scanFab'),
     qrOverlay: document.getElementById('qrOverlay'),
     qrModalFrame: document.getElementById('qrModalFrame'),
     qrModalCanvas: document.getElementById('qrModalCanvas'),
@@ -337,7 +336,6 @@
 
     el.qrFrame.addEventListener('click', openQrOverlay);
     el.tapToEnlarge.addEventListener('click', openQrOverlay);
-    el.scanFab.addEventListener('click', openQrOverlay);
     el.qrCloseBtn.addEventListener('click', function () {
       closeOverlay(el.qrOverlay);
     });
@@ -705,7 +703,7 @@
     const xStart = Math.floor(width * 0.1);
     const xEnd = Math.ceil(width * 0.9);
     const yStart = Math.floor(height * 0.14);
-    const yEnd = Math.ceil(height * 0.6);
+    const yEnd = Math.ceil(height * 0.52);
     const bins = new Map();
 
     for (let y = yStart; y < yEnd; y += 2) {
@@ -720,9 +718,9 @@
 
         const max = Math.max(r, g, b);
         const min = Math.min(r, g, b);
+        /* Neutral gray borders are valid too: do not require saturation.
+           Only discard near-white page pixels and near-black QR modules. */
         if (max < 48 || min > 238) continue;
-        const saturation = (max - min) / max;
-        if (saturation < 0.24) continue;
 
         const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
         let bin = bins.get(key);
@@ -760,7 +758,6 @@
         const max = Math.max(r, g, b);
         const min = Math.min(r, g, b);
         if (max < 48 || min > 238) continue;
-        if ((max - min) / max < 0.24) continue;
         const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
         if (key !== bestKey) continue;
         channels[0].push(r);

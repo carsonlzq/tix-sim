@@ -702,7 +702,6 @@ body.has-overlay {
   display: block;
   width: 64%;
   max-width: 304px;
-  aspect-ratio: 1 / 1;
   margin-top: 2px;
   padding: 4.4%;
   border: 0;
@@ -719,7 +718,8 @@ body.has-overlay {
 .qr-frame canvas {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
   border-radius: 2px;
   background: #fff;
 }
@@ -900,31 +900,6 @@ body.has-overlay {
   opacity: 0.58;
 }
 
-.scan-fab {
-  position: absolute;
-  right: 22px;
-  bottom: calc(24px + var(--safe-bottom));
-  z-index: 7;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 0;
-  border-radius: 14px;
-  background: rgba(79, 81, 85, 0.94);
-  color: #fff;
-  box-shadow: 0 8px 18px rgba(8, 24, 38, 0.26);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  transition: transform 110ms ease, background-color 150ms ease;
-}
-
-.scan-fab:active {
-  transform: scale(0.94);
-  background: #3d3f43;
-}
-
 /* Overlays */
 .overlay {
   position: fixed;
@@ -977,7 +952,6 @@ body.has-overlay {
 .qr-modal-frame {
   width: 100%;
   max-width: 276px;
-  aspect-ratio: 1 / 1;
   margin: 0 auto;
   padding: 7.5%;
   border-radius: 14px;
@@ -987,7 +961,8 @@ body.has-overlay {
 .qr-modal-frame canvas {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
   border-radius: 2px;
   background: #fff;
 }
@@ -1205,17 +1180,9 @@ body.has-overlay {
     padding: 2px 0;
     font-size: 11px;
   }
-
-  .scan-fab {
-    display: none;
-  }
 }
 
 @media (max-width: 340px) {
-  .scan-fab {
-    display: none;
-  }
-
   .ticket-card {
     padding-left: 14px;
     padding-right: 14px;
