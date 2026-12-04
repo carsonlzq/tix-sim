@@ -9,7 +9,7 @@
   --stripe-1: #de1a4f;
   --stripe-2: #966fb5;
   --stripe-3: #2e4536;
-  --radius-card: 16px;
+  --radius-card: 12px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -107,7 +107,7 @@ body.has-overlay {
   left: 0;
   z-index: 0;
   height: 49.4%;
-  border-radius: 0 0 14px 14px;
+  border-radius: 0 0 10px 10px;
   background: var(--brand-blue);
   content: "";
   pointer-events: none;
@@ -157,7 +157,7 @@ body.has-overlay {
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transform: translateY(13px);
+  transform: translateY(16px);
 }
 
 .app-main {
@@ -177,7 +177,7 @@ body.has-overlay {
 }
 
 .setup-screen {
-  padding: 2px 20px calc(16px + var(--safe-bottom));
+  padding: 2px 24px calc(16px + var(--safe-bottom));
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -190,7 +190,7 @@ body.has-overlay {
 
 .ticket-screen {
   position: relative;
-  padding: 2px 20px calc(14px + var(--safe-bottom));
+  padding: 2px 24px calc(14px + var(--safe-bottom));
 }
 
 .card {
