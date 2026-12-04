@@ -157,7 +157,7 @@ body.has-overlay {
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transform: translateY(7px);
+  transform: translateY(10px);
 }
 
 .app-main {
@@ -756,7 +756,7 @@ body.has-overlay {
 }
 
 .fare-type {
-  margin: 4px 0 0;
+  margin: 0;
   color: var(--ticket-red);
   font-size: clamp(29px, 7.3vw, 38px);
   font-weight: 700;
@@ -773,7 +773,7 @@ body.has-overlay {
 .zone-number {
   margin-top: 4px;
   color: #101317;
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -792,7 +792,7 @@ body.has-overlay {
 }
 
 .adult {
-  margin-top: 2px;
+  margin-top: -1px;
   color: #5c636d;
   font-size: 15.5px;
   font-weight: 500;
@@ -868,7 +868,7 @@ body.has-overlay {
   margin: 9px 0 0;
   color: #101317;
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.2;
   text-align: center;
@@ -876,6 +876,7 @@ body.has-overlay {
 
 .expires span {
   font-size: 22px;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   vertical-align: -2px;
@@ -1129,7 +1130,7 @@ body.has-overlay {
   }
 
   .zone-number {
-    font-size: 30px;
+    font-size: 28px;
   }
 
   .zone-ride {
