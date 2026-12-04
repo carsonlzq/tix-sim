@@ -1,5 +1,5 @@
 /* Local-only demo PWA. No network services, no ticket data. */
-const CACHE_NAME = 'one-way-ticket-demo-v13';
+const CACHE_NAME = 'one-way-ticket-demo-v14';
 const APP_SHELL = [
   './',
   './index.html',
