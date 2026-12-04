@@ -157,7 +157,7 @@ body.has-overlay {
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transform: translateY(4px);
+  transform: translateY(7px);
 }
 
 .app-main {
@@ -756,7 +756,7 @@ body.has-overlay {
 }
 
 .fare-type {
-  margin: 8px 0 0;
+  margin: 4px 0 0;
   color: var(--ticket-red);
   font-size: clamp(29px, 7.3vw, 38px);
   font-weight: 700;
@@ -773,7 +773,7 @@ body.has-overlay {
 .zone-number {
   margin-top: 4px;
   color: #101317;
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -814,7 +814,7 @@ body.has-overlay {
   display: grid;
   grid-template-columns: 1.1fr 1fr 1.2fr;
   width: 90%;
-  height: 12px;
+  height: 10px;
   overflow: hidden;
   border-radius: 2px;
   background: #fff;
@@ -845,7 +845,7 @@ body.has-overlay {
 .progress {
   position: relative;
   width: 82%;
-  height: 10px;
+  height: 8px;
   margin-top: 12px;
   margin-right: 5%;
   margin-left: auto;
@@ -875,7 +875,10 @@ body.has-overlay {
 }
 
 .expires span {
+  font-size: 24px;
   font-variant-numeric: tabular-nums;
+  line-height: 1;
+  vertical-align: -2px;
 }
 
 .ticket-screen.is-expired .expires {
@@ -1126,7 +1129,7 @@ body.has-overlay {
   }
 
   .zone-number {
-    font-size: 32px;
+    font-size: 30px;
   }
 
   .zone-ride {
@@ -1144,6 +1147,10 @@ body.has-overlay {
   .expires {
     margin-top: 8px;
     font-size: 18px;
+  }
+
+  .expires span {
+    font-size: 22px;
   }
 }
 
@@ -1174,6 +1181,10 @@ body.has-overlay {
   .expires {
     margin-top: 7px;
     font-size: 17px;
+  }
+
+  .expires span {
+    font-size: 21px;
   }
 
   .validator-link {
